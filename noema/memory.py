@@ -16,6 +16,7 @@ class Episode:
     key: np.ndarray
     surprise: float
     residual: float
+    outcomes: np.ndarray | None = None
 
 
 class Memory:

@@ -1,0 +1,13 @@
+{
+  "episodes": 160,
+  "steps": 7680,
+  "contacts": 208,
+  "relations": 27,
+  "event_fraction": 0.050068981674302376,
+  "memory_size": 48,
+  "projections_tested": 921,
+  "exact_matches": 233,
+  "online_mode_matches": 235,
+  "last_32_mean_latent_std": 0.6030077990144491,
+  "last_32_mean_prediction_mse": 0.1789740576323311
+}

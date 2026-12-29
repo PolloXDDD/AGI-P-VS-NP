@@ -13,3 +13,9 @@ The initial definitions and lemmas were written during implementation. Agent sea
 ## Source
 
 Kaoru Aguilera Katayama, *AGI: A Sufficient Architecture for Artificial General Intelligence. NOEMA — The Sufficiency Thesis, Its Construction, and Its Burden of Proof*, June 19, 2026, §§3–9. The [original manuscript](NOEMA.pdf) has SHA-256 `faec93407899ab6ef44018d07bb58c7ae8267ac1a83c036e28546de50626fe53`. Its sufficiency thesis remains an empirical hypothesis.
+
+## 02 · First six-subsystem simulation
+
+The [seed-7 run](../runs/playground/summary.json) executed 160 episodes with 48 actions per episode. About 5.01% of sensor entries emitted an event. There were 208 action windows containing contact. These are activity counts, not physical energy measurements. The codebook grew to 27 relation types. Mean latent standard deviation over the last 32 training batches was 0.603. This statistic alone does not establish that slots track objects.
+
+The first few episodes produced only one relation type. We therefore measured a simple baseline on the same 921 tested edges. The baseline predicted the mode of earlier observed types, abstaining on the first trial. S5 scored 233 correct against 235 for the baseline. The difference provides no evidence of a benefit. Some trials occurred without a winning S5 bid. The data are sequential and dependent. The more specific far-transfer claim in §8 needs a different controlled test.

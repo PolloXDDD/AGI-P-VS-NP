@@ -37,3 +37,15 @@ The commits on this branch preserve successive stages of the experiments.
 [Engine and bindings](vendor/README.md) · [Simulator interface](noema/world.py) · [Standalone scene](scenes/playground.xml)
 
 The default scene has an orange actuator and two passive pucks. The XML includes a top camera and a visual table. To regenerate it, run `uv run --locked python -m noema.scene > scenes/playground.xml`. The scene test checks the exported dynamics against the training environment.
+
+## Train and resume
+
+The first run contains [weights and training state](runs/playground/agent.safetensors), [all 160 episodes](runs/playground/episodes.jsonl) and a [metric summary](runs/playground/summary.json). The policy collected 7,680 transitions with no pretraining. It correctly predicted 233 of 921 tested relations. Predicting the most frequent outcome seen so far scored 235. These results give no evidence of an advantage for the analogy engine on this measurement.
+
+```sh
+uv run --locked python -m noema.train --seed 7 --episodes 160 --out local/reproduction
+uv run --locked python -m noema.report local/reproduction/episodes.jsonl
+uv run --locked python -m noema.train --resume runs/playground/agent.safetensors --episodes 10 --out local/continuation
+```
+
+Use a fresh output directory for each run. The [implementation notes](docs/ARCHITECTURE.md) describe the assumptions, equations and tests.
