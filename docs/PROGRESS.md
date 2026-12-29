@@ -19,3 +19,11 @@ Kaoru Aguilera Katayama, *AGI: A Sufficient Architecture for Artificial General 
 The [seed-7 run](../runs/playground/summary.json) executed 160 episodes with 48 actions per episode. About 5.01% of sensor entries emitted an event. There were 208 action windows containing contact. These are activity counts, not physical energy measurements. The codebook grew to 27 relation types. Mean latent standard deviation over the last 32 training batches was 0.603. This statistic alone does not establish that slots track objects.
 
 The first few episodes produced only one relation type. We therefore measured a simple baseline on the same 921 tested edges. The baseline predicted the mode of earlier observed types, abstaining on the first trial. S5 scored 233 correct against 235 for the baseline. The difference provides no evidence of a benefit. Some trials occurred without a winning S5 bid. The data are sequential and dependent. The more specific far-transfer claim in §8 needs a different controlled test.
+
+## 03 · Diagonalization and oracle transcripts
+
+[Diagonal.lean](../Complexity/Diagonal.lean) gives every program and exponent an injective natural number code. On the unary encoding of a machine's own code, the diagonal language reverses its acceptance bit. `diagonal_outside` proves this defeats every polynomial-clock decider for any fixed oracle. The construction provides **no polynomial verifier**. The exponent of the simulated program is part of the index and cannot serve as a single fixed exponent for a verifier.
+
+[Trace.lean](../Complexity/Trace.lean) proves two facts for arbitrary programs, inputs and time budgets. At most one query is made per step. Altering an oracle off the observed transcript leaves the outcome unchanged, including timeouts. These are implementation-stage proofs. They support an investigation of relativization.
+
+[Probe.lean](../Probe.lean) is an experimental tactic interface for Linux. It accepts pairs of indices referring to a saved proof state and a tactic in a fixed menu. It is isolated from the core library and cannot turn an unfinished goal into a successful session. Candidate proofs will be replayed without this interface.

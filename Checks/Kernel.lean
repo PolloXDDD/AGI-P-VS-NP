@@ -12,3 +12,7 @@ example : run (fun q => q == [true]) [.ask 1 1 2, .stop true, .stop false]
 #print axioms Complexity.run_more
 #print axioms Complexity.p_subset_np
 #print axioms Complexity.target_iff
+#print axioms Complexity.Machine.code_injective
+#print axioms Complexity.diagonal_outside
+#print axioms Complexity.query_bound
+#print axioms Complexity.transcript
