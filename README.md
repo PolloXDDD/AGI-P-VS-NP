@@ -1,22 +1,31 @@
-# NOEMA · P vs NP en Lean 4
+# NOEMA · P vs NP in Lean 4
 
-Laboratorio experimental de la arquitectura de Kaoru Aguilera Katayama. Dos preguntas guían el trabajo. ¿Qué aprende un agente desde cero al actuar sobre un entorno? ¿Qué argumentos sobre clases de complejidad consigue construir y verificar en Lean?
+An experimental implementation of Kaoru Aguilera Katayama’s NOEMA architecture. We ask two questions. What can an agent learn from scratch by acting in a simulated environment? Which arguments about computational complexity can it construct and check in Lean?
 
-**P vs NP sigue abierto.** El repositorio distingue los resultados que comprueba Lean, los intentos de búsqueda y las mediciones de la simulación. Ninguno de ellos certifica inteligencia general.
+**P vs NP remains open.** The repository separates kernel-checked results, unsuccessful proof searches, and measurements from simulation. None of these establishes general intelligence.
 
-## Comprobar las primeras formalizaciones
+## Check the formalization
 
-Con [Lean y Lake](https://lean-lang.org/install/) en el PATH, desde la raíz del repositorio:
+With [Lean and Lake](https://lean-lang.org/install/) on the path, run these commands from the project root.
 
 ```sh
 lake build
 lake env lean -DwarningAsError=true Checks/Kernel.lean
 ```
 
-La versión está fijada en `lean-toolchain`. Sólo se usa la biblioteca estándar.
+The toolchain is pinned in `lean-toolchain`. Only the Lean standard library is needed.
 
-- [Máquinas](Complexity/Machine.lean) define programas finitos de pilas binarias con una instrucción por paso. La entrada y el testigo ocupan pilas separadas. Un *timeout* no equivale a rechazo.
-- [Clases](Complexity/Basic.lean) demuestra la inclusión P ⊆ NP, también relativa a cualquier oráculo. Reduce la separación a exhibir un lenguaje de NP fuera de P.
-- [Registro](docs/PROGRESO.md) identifica los resultados parciales y las obligaciones pendientes.
+- [Machines](Complexity/Machine.lean) defines finite binary stack programs with unit-cost instructions. Input and certificate start on separate stacks. Timeouts differ from rejection.
+- [Classes](Complexity/Basic.lean) proves P ⊆ NP for any oracle, including the constantly false oracle. It reduces separation to exhibiting a language in NP outside P.
+- [Research log](docs/PROGRESS.md) records partial results and open obligations.
 
-Los commits en esta rama conservan las etapas reproducibles del trabajo.
+## Run the implementation tests
+
+Use [uv](https://docs.astral.sh/uv/) for a pinned CPU installation.
+
+```sh
+uv sync --locked --extra test
+uv run --locked --extra test pytest
+```
+
+The commits on this branch preserve successive stages of the experiments.
