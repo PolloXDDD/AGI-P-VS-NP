@@ -1,0 +1,10 @@
+name = "noema"
+version = "0.1.0"
+defaultTargets = ["Complexity"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "Complexity"
