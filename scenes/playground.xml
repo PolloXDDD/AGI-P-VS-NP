@@ -1,0 +1,31 @@
+<mujoco model="table">
+  <option timestep="0.005" gravity="0 0 0" integrator="implicitfast" />
+  <default>
+    <joint type="slide" limited="true" range="-0.91 0.91" solreflimit="0.01 1" />
+    <geom condim="1" solref="0.01 0.8" />
+  </default>
+  <worldbody>
+    <body name="b0" pos="-0.55 0 0">
+      <joint name="x0" axis="1 0 0" damping="1.8" ref="-0.55" />
+      <joint name="y0" axis="0 1 0" damping="1.8" ref="0" />
+      <geom type="sphere" size="0.135" mass="0.35" rgba=".93 .41 .12 1" />
+    </body>
+    <body name="b1" pos="0.13 -0.22 0">
+      <joint name="x1" axis="1 0 0" damping="0.2" ref="0.13" />
+      <joint name="y1" axis="0 1 0" damping="0.2" ref="-0.22" />
+      <geom type="sphere" size="0.135" mass="0.24" rgba=".19 .73 .91 1" />
+    </body>
+    <body name="b2" pos="0.38 0.29 0">
+      <joint name="x2" axis="1 0 0" damping="0.2" ref="0.38" />
+      <joint name="y2" axis="0 1 0" damping="0.2" ref="0.29" />
+      <geom type="sphere" size="0.135" mass="0.24" rgba=".48 .88 .65 1" />
+    </body>
+    <light pos="0 -1 3" dir="0 0 -1" />
+    <camera name="top" pos="0 0 3.1" />
+    <geom type="box" size="1.06 1.06 0.02" pos="0 0 -0.16" rgba=".12 .16 .20 1" contype="0" conaffinity="0" />
+  </worldbody>
+  <actuator>
+    <motor joint="x0" gear="4" ctrllimited="true" ctrlrange="-1 1" />
+    <motor joint="y0" gear="4" ctrllimited="true" ctrlrange="-1 1" />
+  </actuator>
+</mujoco>

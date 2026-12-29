@@ -31,3 +31,9 @@ uv run --locked --extra test pytest
 ```
 
 The commits on this branch preserve successive stages of the experiments.
+
+## MuJoCo
+
+[Engine and bindings](vendor/README.md) · [Simulator interface](noema/world.py) · [Standalone scene](scenes/playground.xml)
+
+The default scene has an orange actuator and two passive pucks. The XML includes a top camera and a visual table. To regenerate it, run `uv run --locked python -m noema.scene > scenes/playground.xml`. The scene test checks the exported dynamics against the training environment.

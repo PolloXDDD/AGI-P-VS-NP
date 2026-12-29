@@ -1,0 +1,3 @@
+vendor/mujoco/** linguist-vendored -text -whitespace
+*.safetensors binary
+*.pdf binary
