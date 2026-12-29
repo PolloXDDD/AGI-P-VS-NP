@@ -27,3 +27,13 @@ The first few episodes produced only one relation type. We therefore measured a 
 [Trace.lean](../Complexity/Trace.lean) proves two facts for arbitrary programs, inputs and time budgets. At most one query is made per step. Altering an oracle off the observed transcript leaves the outcome unchanged, including timeouts. These are implementation-stage proofs. They support an investigation of relativization.
 
 [Probe.lean](../Probe.lean) is an experimental tactic interface for Linux. It accepts pairs of indices referring to a saved proof state and a tactic in a fixed menu. It is isolated from the core library and cannot turn an unfinished goal into a successful session. Candidate proofs will be replayed without this interface.
+
+## 04 · First agent search
+
+The [first run](../runs/search-01/summary.json) loaded the MuJoCo checkpoint, made 1,448 tactic attempts across 11 statements and obtained [six proof scripts](../runs/search-01/Proofs.lean). A second Lean invocation checked them without the interactive probe. The scripts are elementary consequences of the supplied definitions and lemmas. For example, if the relative classes are equal then the corresponding diagonal language is outside relative NP. Four tactics establish this by rewriting and applying the existing lower bound.
+
+Two support statements remained open within budget, as did diagonal membership, equality and separation. An exhausted menu or budget supplies no mathematical evidence against a statement. The three frontier targets are marked separately in the summary. The named conjectures are never admitted as axioms.
+
+Each JSONL begins with the exact problem and tactic menu. Later lines store parent index, tactic index, policy diagnostics, and Lean's response. Accepted branches have a state index and the list of remaining goals. Only an empty goal list followed by independent replay leads to a checked result. `policy.json` stores the Beta counts and `agent.safetensors` stores the adapted prediction model and its state.
+
+The problem list, premises, witness pool, tactic grammar and agenda are supplied by the implementation. NOEMA chooses among those moves. Syntax is projected onto a sensor field. Feedback comes from Lean, including rejected moves. A categorical posterior estimates whether a tactic will yield a novel accepted state. The 0.85 preference for this event is a design choice in the proof domain. This experiment is not a demonstration that formal language or mathematical goals emerge from physical play.

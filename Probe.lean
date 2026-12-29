@@ -48,7 +48,9 @@ private def experiment (menu : Array Syntax) : TacticM Unit := do
       report <| Json.mkObj [("error", toJson msg)]
   throwError "experiment budget reached"
 
-elab "noema_probe" "[" tactics:tactic,* "]" : tactic =>
+elab "noema_probe" count:num "[" tactics:tactic,* "]" : tactic => do
+  unless tactics.getElems.size == count.getNat do
+    throwError "unexpected tactic menu length"
   experiment (tactics.getElems.map (·.raw))
 
 end Noema.Probe

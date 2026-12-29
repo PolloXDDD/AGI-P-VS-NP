@@ -1,0 +1,113 @@
+[
+  {
+    "name": "transfer",
+    "frontier": false,
+    "attempts": 2,
+    "states": 2,
+    "result": "checked",
+    "steps": [
+      "rw [he L]",
+      "assumption"
+    ]
+  },
+  {
+    "name": "noDecider",
+    "frontier": false,
+    "attempts": 11,
+    "states": 6,
+    "result": "checked",
+    "steps": [
+      "intro h1",
+      "apply hn",
+      "apply p_subset_np_rel",
+      "assumption"
+    ]
+  },
+  {
+    "name": "relativeCriterion",
+    "frontier": false,
+    "attempts": 10,
+    "states": 6,
+    "result": "checked",
+    "steps": [
+      "rw [separation_iff O]",
+      "exists L"
+    ]
+  },
+  {
+    "name": "specialize",
+    "frontier": false,
+    "attempts": 3,
+    "states": 3,
+    "result": "checked",
+    "steps": [
+      "solve_by_elim"
+    ]
+  },
+  {
+    "name": "diagonalExclusion",
+    "frontier": false,
+    "attempts": 13,
+    "states": 5,
+    "result": "checked",
+    "steps": [
+      "intro h",
+      "apply diagonal_outside",
+      "rw [he (diagonal O)]",
+      "assumption"
+    ]
+  },
+  {
+    "name": "outsideAtEmpty",
+    "frontier": false,
+    "attempts": 29,
+    "states": 22,
+    "result": "checked",
+    "steps": [
+      "intro h",
+      "apply diagonal_outside",
+      "unfold InPRel",
+      "solve_by_elim"
+    ]
+  },
+  {
+    "name": "diagonalSuffices",
+    "frontier": false,
+    "attempts": 240,
+    "states": 117,
+    "result": "open",
+    "steps": null
+  },
+  {
+    "name": "certifiedLowerBound",
+    "frontier": false,
+    "attempts": 260,
+    "states": 100,
+    "result": "open",
+    "steps": null
+  },
+  {
+    "name": "diagonalMembership",
+    "frontier": true,
+    "attempts": 280,
+    "states": 77,
+    "result": "open",
+    "steps": null
+  },
+  {
+    "name": "separate",
+    "frontier": true,
+    "attempts": 360,
+    "states": 244,
+    "result": "open",
+    "steps": null
+  },
+  {
+    "name": "collapse",
+    "frontier": true,
+    "attempts": 240,
+    "states": 61,
+    "result": "open",
+    "steps": null
+  }
+]

@@ -49,3 +49,16 @@ uv run --locked python -m noema.train --resume runs/playground/agent.safetensors
 ```
 
 Use a fresh output directory for each run. The [implementation notes](docs/ARCHITECTURE.md) describe the assumptions, equations and tests.
+
+## Run the Lean agent
+
+On Linux with the pinned Lean toolchain and uv, the following commands run a bounded search and recheck the published proof scripts independently.
+
+```sh
+uv run --locked python -m noema.prover.search --out local/lean-search
+lake env lean -DwarningAsError=true runs/search-01/Proofs.lean
+```
+
+[First search](runs/search-01/summary.json) · [Checked scripts](runs/search-01/Proofs.lean) · [Adapted weights](runs/search-01/agent.safetensors) · [Failed and successful steps](runs/search-01/)
+
+The agent tried 1,448 tactics and solved six supporting goals. Both directions of P vs NP remain open. [Search tasks](noema/prover/tasks.py) show the available premises and witnesses. To run just the open targets, append `--only separate collapse diagonalMembership` and choose a new output directory.

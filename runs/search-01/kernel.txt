@@ -1,0 +1,6 @@
+'Complexity.Search.transfer' depends on axioms: [propext, Classical.choice]
+'Complexity.Search.noDecider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.Search.relativeCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.Search.specialize' depends on axioms: [propext, Classical.choice]
+'Complexity.Search.diagonalExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.Search.outsideAtEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
