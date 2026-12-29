@@ -54,6 +54,20 @@ theorem Machine.code_injective {a b : Machine} (e : a.code = b.code) : a = b := 
   cases b
   simpa [Machine.code] using e
 
+/-- Infinitely many disjoint schedule slots for each machine. -/
+def Machine.visit (m : Machine) (i : Nat) := pair m.code i
+
+theorem Machine.visit_inj {a b : Machine} {i j : Nat} (h : a.visit i = b.visit j) :
+    a = b ∧ i = j := by
+  obtain ⟨e, f⟩ := pair_eq.mp h
+  exact ⟨code_injective e, f⟩
+
+theorem Machine.visit_ge (m : Machine) (i : Nat) : i ≤ m.visit i := by
+  have h : (m.code + i) ≤ (m.code + i)^2 := Nat.le_self_pow (by decide) _
+  rw [Nat.pow_two] at h
+  unfold Machine.visit pair
+  omega
+
 def unary (n : Nat) : Word := List.replicate n true
 
 @[simp] theorem unary_length (n : Nat) : (unary n).length = n := by simp [unary]

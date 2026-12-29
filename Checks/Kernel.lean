@@ -16,3 +16,10 @@ example : run (fun q => q == [true]) [.ask 1 1 2, .stop true, .stop false]
 #print axioms Complexity.diagonal_outside
 #print axioms Complexity.query_bound
 #print axioms Complexity.transcript
+#print axioms Complexity.large_length
+#print axioms Complexity.unqueried
+#print axioms Complexity.slice_eval
+#print axioms Complexity.slice_in_np
+#print axioms Complexity.extend_against
+#print axioms Complexity.limit_agrees
+#print axioms Complexity.arbitrarily_late
