@@ -23,3 +23,5 @@ example : run (fun q => q == [true]) [.ask 1 1 2, .stop true, .stop false]
 #print axioms Complexity.extend_against
 #print axioms Complexity.limit_agrees
 #print axioms Complexity.arbitrarily_late
+#print axioms Complexity.Bridges.sliceDefeats
+#print axioms Complexity.Bridges.diagonalSuffices

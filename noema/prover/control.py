@@ -61,9 +61,19 @@ class Node:
     path: tuple[int, ...]
     attempted: set[int] = field(default_factory=set)
     visits: int = 0
+    closed: int = 0
+    focused: bool = False
 
     def priority(self) -> float:
         # Iterative widening. Revisit siblings after trying promising children.
+        if self.focused:
+            return (
+                0.38 * len(self.path)
+                + 0.56 * self.visits
+                + 0.27 * len(self.goals)
+                - 1.9 * min(2, self.closed)
+                + 0.52 * self.goals[0].count("?")
+            )
         return 0.52 * len(self.path) + 0.57 * self.visits + 0.35 * len(self.goals)
 
 
@@ -109,6 +119,36 @@ def plausibility(move: Move, goal: str) -> float:
     return 0.15
 
 
+def relevance(move: Move, goal: str, node: Node, index: int) -> float:
+    t, g = move.text, target(goal)
+    context = goal.partition("⊢")[0]
+    if t.startswith(("have ", "obtain ")):
+        if index in node.path or any(
+            k in t and k + " :" not in context for k in ("fact0", "fact1") if ":= " + k in t
+        ):
+            return 0.0
+        if t.startswith("obtain") and t.split()[-1] in ("h", "h1", "fact0", "fact1"):
+            return 0.89 if re.search(r"\b" + t.split()[-1] + r" : (∃|InP|InNP)", context) else 0.0
+        if any(
+            k not in tokens(goal)
+            for k in ("n", "m", "h", "hbad", "hm")
+            if k in tokens(t.split(":=")[-1])
+        ):
+            return 0.01
+        return 0.85 if t.startswith("have ") else 0.77
+    if t.startswith("grind ["):
+        return 0.86 if "fact" in context or "hbad" in context else 0.46
+    if t.startswith("solve_by_elim ["):
+        return 0.72 if shape(goal) not in ("∃", "and") else 0.16
+    if t.startswith("simp_all only"):
+        return 0.75 if t.split("[")[1][:-1] in tokens(goal) else 0.0
+    if t == "assumption" and f": {g}\n" in context:
+        return 1.0
+    if t.startswith("apply ") and re.search(r"\b" + re.escape(t[6:]) + r" : ", context):
+        return 0.84 if shape(goal) == "False" else 0.37
+    return plausibility(move, goal)
+
+
 class Controller:
     """S1–S6 plus an online Beta posterior over admissible proof-state changes."""
 
@@ -144,12 +184,17 @@ class Controller:
         priors, counts = [], []
         for i in indices:
             move = menu[i]
-            priors.append(plausibility(move, goal))
+            priors.append(
+                relevance(move, goal, node, i) if node.focused else plausibility(move, goal)
+            )
             cat, specific = self.keys(move, goal)
             counts.append(
                 np.array(self.stats.get(cat, [0, 0])) * 0.12
                 + np.array(self.stats.get(specific, [0, 0]))
             )
+        if node.focused:
+            # Bound historical effective sample size when the task distribution shifts.
+            counts = [c * min(1.0, 1.8 / max(c.sum(), 1.0)) for c in counts]
         prior = 0.04 + 0.86 * np.array(priors)
         a, b = np.array(counts).T
         a, b = a + 2.6 * prior, b + 2.6 * (1 - prior)

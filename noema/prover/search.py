@@ -24,7 +24,7 @@ def encode(value):
 def search(problem: Problem, controller: Controller, ledger, budget: int | None = None):
     menu = problem.menu()
     with Session(problem, menu) as session:
-        root = Node(0, session.root["goals"], ())
+        root = Node(0, session.root["goals"], (), focused=problem.focused)
         nodes = [root]
         seen = {tuple(root.goals)}
         print(
@@ -62,7 +62,10 @@ def search(problem: Problem, controller: Controller, ledger, budget: int | None 
                 if session.solved:
                     return count, [menu[i].text for i in path], len(seen)
                 seen.add(tuple(goals))
-                nodes.append(Node(response["state"], goals, path))
+                closed = node.closed + max(0, len(node.goals) - len(goals))
+                nodes.append(
+                    Node(response["state"], goals, path, closed=closed, focused=problem.focused)
+                )
         return count, None, len(seen)
 
 

@@ -1,0 +1,71 @@
+[
+  {
+    "name": "diagonalSuffices",
+    "frontier": false,
+    "attempts": 346,
+    "states": 154,
+    "result": "checked",
+    "steps": [
+      "rw [target_iff]",
+      "exists diagonal emptyOracle",
+      "constructor",
+      "assumption",
+      "intro h1",
+      "simp_all only [InNP]",
+      "apply diagonal_outside",
+      "obtain ⟨m, hm⟩ := h1",
+      "solve_by_elim [p_subset_np_rel, diagonal_outside, p_subset_np]"
+    ]
+  },
+  {
+    "name": "certifiedLowerBound",
+    "frontier": false,
+    "attempts": 49,
+    "states": 17,
+    "result": "checked",
+    "steps": [
+      "rw [separation_iff O]",
+      "exists L",
+      "constructor",
+      "exists m",
+      "exists 1",
+      "assumption"
+    ]
+  },
+  {
+    "name": "mismatchExcludes",
+    "frontier": false,
+    "attempts": 2,
+    "states": 1,
+    "result": "checked",
+    "steps": [
+      "grind [Mismatch, Decides.accepts]"
+    ]
+  },
+  {
+    "name": "sliceDefeats",
+    "frontier": false,
+    "attempts": 4,
+    "states": 3,
+    "result": "checked",
+    "steps": [
+      "have fact0 := arbitrarily_late m 0",
+      "obtain ⟨n, hn, hbad⟩ := fact0",
+      "grind [Mismatch, Decides.accepts]"
+    ]
+  },
+  {
+    "name": "emptySlice",
+    "frontier": false,
+    "attempts": 17,
+    "states": 9,
+    "result": "checked",
+    "steps": [
+      "intro h",
+      "simp_all only [slice]",
+      "simp_all only [emptyOracle]",
+      "obtain ⟨m, hm⟩ := h",
+      "simp_all"
+    ]
+  }
+]

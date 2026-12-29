@@ -45,3 +45,11 @@ The problem list, premises, witness pool, tactic grammar and agenda are supplied
 [Counting.lean](../Complexity/Counting.lean) shows there are arbitrarily large n with more than `(n+2)^d` distinct n-bit words. [Extension.lean](../Complexity/Extension.lean) picks a fresh such length and records every query a candidate machine makes on its unary representative. If the machine accepts, the length stays empty. Otherwise one unqueried word is marked true. Freezing all inspected lengths preserves this disagreement under future extensions.
 
 [OracleChain.lean](../Complexity/OracleChain.lean) schedules each machine infinitely often, constructs the pointwise limit and proves `arbitrarily_late`. Every clocked machine disagrees with the slice language of that single oracle on arbitrarily long unary inputs. The proof uses classical choice. This is a mechanization of the separation side of the classical oracle method. See Baker, Gill and Solovay, [Relativizations of the P =? NP Question](https://doi.org/10.1137/0204037), 1975. The construction depends on the freedom to choose the oracle.
+
+## 06 · Agent lemmas enter the dependency graph
+
+The [second run](../runs/search-02/summary.json) continued from the first proof learner. It added a search priority for closing subgoals, limited the influence of older tactic counts and exposed combinations of existing lemmas to Lean's standard tactics. It checked five statements in 418 attempts. This includes the two previously missed support statements. Because both the policy and the grammar changed, this is not an isolated measure of learning.
+
+[Bridges.lean](../Complexity/Generated/Bridges.lean) copies the theorem bodies directly from the generated file. In particular, `sliceDefeats` combines `arbitrarily_late` with the semantics of a correct decider. The previous formalization proved the infinitely many mismatches, and the agent found the steps to use that result. `diagonalSuffices` is conditional on `InNP (diagonal emptyOracle)`. This hypothesis is precisely what is missing.
+
+Reproduce the second search with `uv run --locked python -m noema.prover.rounds bridges --out local/bridges`.

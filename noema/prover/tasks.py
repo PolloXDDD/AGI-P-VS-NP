@@ -28,6 +28,9 @@ class Problem:
     budget: int = 90
     module: str = "Complexity.Diagonal"
     frontier: bool = False
+    facts: tuple[str, ...] = ()
+    rules: tuple[str, ...] = ()
+    focused: bool = False
 
     @property
     def signature(self) -> str:
@@ -57,6 +60,17 @@ class Problem:
             add(7, f"unfold {name}")
         for term in self.terms:
             add(8, f"exists {term}")
+        for i, fact in enumerate(self.facts):
+            add(6, f"have fact{i} := {fact}", f"obtain ⟨n, hn, hbad⟩ := {fact}")
+        if self.rules:
+            add(4, "grind [" + ", ".join(self.rules) + "]")
+        if self.focused:
+            if self.lemmas:
+                add(4, "solve_by_elim [" + ", ".join(self.lemmas) + "]")
+            for d in self.definitions:
+                add(3, f"simp_all only [{d}]")
+            for local in ("h", "h1", "fact0", "fact1"):
+                add(6, f"obtain ⟨m, hm⟩ := {local}", f"obtain ⟨n, hn, hbad⟩ := {local}")
         return list(dict.fromkeys(moves))
 
 

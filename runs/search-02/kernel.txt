@@ -1,0 +1,5 @@
+'Complexity.Bridges.diagonalSuffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.Bridges.certifiedLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.Bridges.mismatchExcludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.Bridges.sliceDefeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complexity.Bridges.emptySlice' depends on axioms: [propext]
