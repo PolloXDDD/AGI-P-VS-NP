@@ -2,6 +2,8 @@
 
 An experimental implementation of Kaoru Aguilera Katayama’s NOEMA architecture. We ask two questions. What can an agent learn from scratch by acting in a simulated environment? Which arguments about computational complexity can it construct and check in Lean?
 
+[Read the original NOEMA manuscript (PDF)](docs/NOEMA.pdf) · [Research log](docs/PROGRESS.md)
+
 **P vs NP remains open.** The repository separates kernel-checked results, unsuccessful proof searches, and measurements from simulation. None of these establishes general intelligence.
 
 ## Check the formalization

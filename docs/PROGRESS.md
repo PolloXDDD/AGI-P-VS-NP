@@ -12,4 +12,4 @@ The initial definitions and lemmas were written during implementation. Agent sea
 
 ## Source
 
-Kaoru Aguilera Katayama, *AGI: A Sufficient Architecture for Artificial General Intelligence. NOEMA — The Sufficiency Thesis, Its Construction, and Its Burden of Proof*, June 19, 2026, §§3–9. The supplied manuscript has SHA-256 `faec93407899ab6ef44018d07bb58c7ae8267ac1a83c036e28546de50626fe53`. Its sufficiency thesis remains an empirical hypothesis.
+Kaoru Aguilera Katayama, *AGI: A Sufficient Architecture for Artificial General Intelligence. NOEMA — The Sufficiency Thesis, Its Construction, and Its Burden of Proof*, June 19, 2026, §§3–9. The [original manuscript](NOEMA.pdf) has SHA-256 `faec93407899ab6ef44018d07bb58c7ae8267ac1a83c036e28546de50626fe53`. Its sufficiency thesis remains an empirical hypothesis.
